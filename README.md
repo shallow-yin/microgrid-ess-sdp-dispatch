@@ -67,7 +67,7 @@
 以储能电量 \(E_t\) 为状态、充放电引起的电量变化 \(x_t = E_{t+1} - E_t\) 为动作：
 
 $$
-F_t(e)=\min_{x\in[-S/\eta,\ \eta S]}\Big\{\varphi_t(x)+F_{t+1}(e+x)\Big\},
+F_t(e)=\min_{x\in[-S/\eta,\ \eta S]}\left\{\varphi_t(x)+F_{t+1}(e+x)\right\},
 \qquad
 F_{145}(e)=\begin{cases}0,&e=6000\\+\infty,&e\ne6000\end{cases}
 $$
@@ -84,7 +84,7 @@ $$
 2. **反向可达漏斗**
    - 还剩 `rem` 个时段时，当前电量必须满足
      \[
-     E\in\big[\max(E_{\min},E_{\text{final}}-rem\cdot\eta S),\ \min(E_{\max},E_{\text{final}}+rem\cdot S/\eta)\big]
+     E\in\left[\max(E_{\min},E_{\text{final}}-rem\cdot\eta S),\ \min(E_{\max},E_{\text{final}}+rem\cdot S/\eta)\right]
      \]
    - 每步裁剪值函数定义域，把“日末必须回到 6,000 kWh”的硬约束纳入递推。
 
@@ -158,7 +158,7 @@ $$
 给定日前采购向量 \(q\)，在反射变量 \(y=-E\) 上递推：
 
 $$
-R_t(y,k)=\min_x\Big[h_{t,k}(x)+W_{t+1,k}(y-x)\Big],
+R_t(y,k)=\min_x\left[h_{t,k}(x)+W_{t+1,k}(y-x)\right],
 \qquad
 W_{t+1,k}=\sum_{k'}P(k'\mid k)R_{t+1}(\cdot,k')
 $$
@@ -183,7 +183,7 @@ $$
 由 DP 后继值函数预先计算：
 
 $$
-R_t(k)=\max\arg\min_{e\in[E_{\min},E_{\max}]}\Big\{5c_t\eta e+W_{t+1,k}(e)\Big\}
+R_t(k)=\max\arg\min_{e\in[E_{\min},E_{\max}]}\left\{5c_t\eta e+W_{t+1,k}(e)\right\}
 $$
 
 实际执行时：
@@ -233,8 +233,8 @@ $$
 #### 3）非对称修约结算
 
 $$
-\Phi_{d,t}\big(a^{(r)}_{d,t};q^{(0)}_{d,t}\big)
-=c_t\Big[a^{(r)}_{d,t}+\tfrac12\big|a^{(r)}_{d,t}-q^{(0)}_{d,t}\big|\Big]
+\Phi_{d,t}\left(a^{(r)}_{d,t};q^{(0)}_{d,t}\right)
+=c_t\left[a^{(r)}_{d,t}+\tfrac12\left|a^{(r)}_{d,t}-q^{(0)}_{d,t}\right|\right]
 $$
 
 - 少买部分按 \(0.5c_t\) 支付违约金；
